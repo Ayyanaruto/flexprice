@@ -584,7 +584,7 @@ func (s *UsageRollupSuite) periodQuantitiesWithCheckpointAt(aggregatedUntil func
 		Event: events.Event{ID: "evt_gap", TenantID: types.GetTenantID(ctx), EnvironmentID: types.GetEnvironmentID(ctx),
 			ExternalCustomerID: "ext_rt", Timestamp: cutoff.Add(-30 * time.Minute)},
 		MeterID: "mtr_rt", QtyTotal: decimal.NewFromInt(3),
-	}}))
+	}}, 0))
 	usageRollup := s.svc.HourlyUsageRepo.(*fakeHourlyUsageRepository)
 	usageRollup.hourly[cutoff.Add(-time.Hour)] = []usagerollup.HourlyUsage{{MeterID: "mtr_rt", Aggregation: types.AggregationSum, Quantity: decimal.NewFromInt(5)}}
 	usageRollup.hourly[cutoff] = []usagerollup.HourlyUsage{{MeterID: "mtr_rt", Aggregation: types.AggregationSum, Quantity: decimal.NewFromInt(4)}}
@@ -631,7 +631,7 @@ func (s *UsageRollupSuite) TestPeriodQuantitiesSplitsAtLineItemWindows() {
 			Event: events.Event{ID: id, TenantID: types.GetTenantID(ctx), EnvironmentID: types.GetEnvironmentID(ctx),
 				ExternalCustomerID: "ext_rt", Timestamp: at},
 			MeterID: "mtr_rt", QtyTotal: decimal.NewFromInt(qty),
-		}}))
+		}}, 0))
 	}
 	usageRollup := s.svc.HourlyUsageRepo.(*fakeHourlyUsageRepository)
 	for hours, qty := range map[int]int64{0: 5, 1: 4, 2: 1} {
@@ -665,7 +665,7 @@ func (s *UsageRollupSuite) TestPeriodQuantitiesCountsOverlappingLineItemWindows(
 			Event: events.Event{ID: id, TenantID: types.GetTenantID(ctx), EnvironmentID: types.GetEnvironmentID(ctx),
 				ExternalCustomerID: "ext_rt", Timestamp: u.at},
 			MeterID: "mtr_rt", QtyTotal: decimal.NewFromInt(u.qty),
-		}}))
+		}}, 0))
 	}
 	s.svc.HourlyUsageRepo.(*fakeHourlyUsageRepository).hourly[cutoff] = []usagerollup.HourlyUsage{
 		{Hour: cutoff, MeterID: "mtr_rt", Aggregation: types.AggregationSum, Quantity: decimal.NewFromInt(5)},
@@ -779,7 +779,7 @@ func (s *UsageRollupSuite) TestPriceChangeAndPeriodStartSplitDays() {
 			Event: events.Event{ID: id, TenantID: types.GetTenantID(ctx), EnvironmentID: types.GetEnvironmentID(ctx),
 				ExternalCustomerID: "ext_rt", Timestamp: u.at},
 			MeterID: "mtr_rt", QtyTotal: decimal.NewFromInt(u.qty),
-		}}))
+		}}, 0))
 	}
 	s.saveDailyTotals(sub.CustomerID, day(5), map[time.Time]int64{day(0): 102, day(3): 15, day(4): 7})
 
@@ -906,7 +906,7 @@ func (s *UsageRollupSuite) TestWalletBalanceMatchesFullCompute() {
 	s.Require().NoError(s.svc.MeterUsageRepo.BulkInsertMeterUsage(ctx, []*events.MeterUsage{
 		usage("evt_old", s.periodStart.Add(24*time.Hour), 5),
 		usage("evt_recent", recent, 2),
-	}))
+	}, 0))
 	// The recent event is past the cutoff, so the usage rollup holds it in Redis and ClickHouse covers the rest.
 	s.svc.HourlyUsageRepo.(*fakeHourlyUsageRepository).hourly[recent.Truncate(time.Hour)] = []usagerollup.HourlyUsage{
 		{MeterID: "mtr_rt", Aggregation: types.AggregationSum, Quantity: decimal.NewFromInt(2)},
@@ -957,7 +957,7 @@ func (s *UsageRollupSuite) TestShadowTenantServesOldPathAndCompares() {
 		Event: events.Event{ID: "evt_shadow", TenantID: types.GetTenantID(ctx), EnvironmentID: types.GetEnvironmentID(ctx),
 			ExternalCustomerID: "ext_rt", Timestamp: recent},
 		MeterID: "mtr_rt", QtyTotal: decimal.NewFromInt(2),
-	}}))
+	}}, 0))
 	usageRollup := s.svc.HourlyUsageRepo.(*fakeHourlyUsageRepository)
 	usageRollup.hourly[recent.Truncate(time.Hour)] = []usagerollup.HourlyUsage{{MeterID: "mtr_rt", Aggregation: types.AggregationSum, Quantity: decimal.NewFromInt(2)}}
 
@@ -1017,7 +1017,7 @@ func (s *UsageRollupSuite) TestBenchmarkComparesBothPathsForEnabledTenant() {
 		Event: events.Event{ID: "evt_benchmark", TenantID: types.GetTenantID(ctx), EnvironmentID: types.GetEnvironmentID(ctx),
 			ExternalCustomerID: "ext_rt", Timestamp: recent},
 		MeterID: "mtr_rt", QtyTotal: decimal.NewFromInt(2),
-	}}))
+	}}, 0))
 	usageRollup := s.svc.HourlyUsageRepo.(*fakeHourlyUsageRepository)
 	usageRollup.hourly[recent.Truncate(time.Hour)] = []usagerollup.HourlyUsage{{MeterID: "mtr_rt", Aggregation: types.AggregationSum, Quantity: decimal.NewFromInt(2)}}
 	s.Equal(usageRollupShadowMatch, wallets.benchmarkUsageRollup(ctx, w.ID, time.Now()))

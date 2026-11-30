@@ -269,6 +269,10 @@ func (f *fakeLocker) AcquireLock(_ context.Context, key string, _ time.Duration)
 	return &fakeLock{l: f, key: key, ok: true}, nil
 }
 
+func (f *fakeLocker) AcquireLocks(context.Context, []string, time.Duration) ([]cache.Lock, error) {
+	return nil, errors.New("unused")
+}
+
 func (l *fakeLock) AcquiredSuccessfully() bool { return l.ok }
 
 func (l *fakeLock) Release(context.Context) error {
