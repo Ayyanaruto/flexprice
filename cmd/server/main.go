@@ -236,6 +236,7 @@ func main() {
 			repository.NewGroupRepository,
 			repository.NewWorkflowDefinitionRepository,
 			repository.NewWorkflowDefinitionVersionRepository,
+			repository.NewWorkflowRunRepository,
 			repository.NewScheduledTaskRepository,
 			repository.NewCustomerDeletionRepository,
 			repository.NewPriceUnitRepository,
