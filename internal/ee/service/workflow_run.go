@@ -37,6 +37,7 @@ type WorkflowRunService interface {
 	MarkStarted(ctx context.Context, runID, temporalRunID string) (final bool, err error)
 	FinishRun(ctx context.Context, runID string, output types.WorkflowRunOutput, runErr *types.WorkflowRunError) error
 	FindOrCreateCustomer(ctx context.Context, runID, stepID string, in workflowdef.FindOrCreateCustomerInput) (*workflowdef.FindOrCreateCustomerOutput, error)
+	ChangePlan(ctx context.Context, runID, stepID string, in workflowdef.ChangePlanInput) (*workflowdef.ChangePlanOutput, error)
 	// GetRunForDelivery reads a run and its workflow without the workflows gate, so webhooks still go out after a switch-off.
 	GetRunForDelivery(ctx context.Context, id string) (*domainWorkflowDefinition.Run, *domainWorkflowDefinition.WorkflowDefinition, error)
 }
