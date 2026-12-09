@@ -418,6 +418,8 @@ func (s *settingsService) GetSettingByKeyUnchecked(ctx context.Context, key type
 		return getSettingByKey[types.TransactionsConfig](s, ctx, key)
 	case types.SettingKeyFeatureConfigs:
 		return s.getFeatureConfigs(ctx)
+	case types.SettingKeyFlowsConfig:
+		return getSettingByKey[types.FlowsConfig](s, ctx, key)
 	default:
 		return nil, ierr.NewErrorf("unknown setting key: %s", key).
 			WithHintf("Unknown setting key: %s", key).
@@ -506,6 +508,8 @@ func (s *settingsService) UpdateSettingByKey(ctx context.Context, key types.Sett
 		return updateSettingByKey[types.CollectionsConfig](s, ctx, key, req)
 	case types.SettingKeyTransactionsConfig:
 		return updateSettingByKey[types.TransactionsConfig](s, ctx, key, req)
+	case types.SettingKeyFlowsConfig:
+		return updateSettingByKey[types.FlowsConfig](s, ctx, key, req)
 	default:
 		return nil, ierr.NewErrorf("unknown setting key: %s", key).
 			WithHintf("Unknown setting key: %s", key).

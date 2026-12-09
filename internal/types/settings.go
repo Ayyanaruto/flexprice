@@ -47,6 +47,7 @@ const (
 	SettingKeyCollectionsConfig           SettingKey = "collections_config"
 	SettingKeyTransactionsConfig          SettingKey = "transactions_config"
 	SettingKeyFeatureConfigs              SettingKey = "feature_configs"
+	SettingKeyFlowsConfig                 SettingKey = "flows_config"
 )
 
 // IsTenantLevel reports whether the setting applies across all environments.
@@ -86,6 +87,7 @@ func (s *SettingKey) Validate() error {
 		SettingKeyCollectionsConfig,
 		SettingKeyTransactionsConfig,
 		SettingKeyFeatureConfigs,
+		SettingKeyFlowsConfig,
 	}
 
 	if !lo.Contains(allowedKeys, *s) {
@@ -1045,6 +1047,11 @@ func GetDefaultSettings() (map[SettingKey]DefaultSettingValue, error) {
 			DefaultValue: map[string]interface{}{"enabled": false},
 			Description:  "Enable Transactions (payments and reconciliation)",
 		},
+		SettingKeyFlowsConfig: {
+			Key:          SettingKeyFlowsConfig,
+			DefaultValue: map[string]interface{}{"enabled": false},
+			Description:  "Turns flows on for this environment",
+		},
 	}, nil
 }
 
@@ -1256,6 +1263,13 @@ func ValidateSettingValue(key SettingKey, value map[string]interface{}) error {
 
 	case SettingKeyTransactionsConfig:
 		cfg, err := utils.ToStruct[TransactionsConfig](value)
+		if err != nil {
+			return err
+		}
+		return cfg.Validate()
+
+	case SettingKeyFlowsConfig:
+		cfg, err := utils.ToStruct[FlowsConfig](value)
 		if err != nil {
 			return err
 		}
@@ -1488,6 +1502,15 @@ func (f FeatureFlag) Validate() error {
 			WithHintf("Feature flag must be one of %v", AllFeatureFlags()).
 			Mark(ierr.ErrValidation)
 	}
+	return nil
+}
+
+// FlowsConfig turns flows on for an environment.
+type FlowsConfig struct {
+	Enabled bool `json:"enabled"`
+}
+
+func (c FlowsConfig) Validate() error {
 	return nil
 }
 
