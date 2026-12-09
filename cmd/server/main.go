@@ -388,6 +388,7 @@ func main() {
 			service.NewAlertService,
 			service.NewGroupService,
 			service.NewWorkflowDefinitionService,
+			service.NewWorkflowRunService,
 			service.NewScheduledTaskService,
 			service.NewWalletPaymentService,
 			service.NewWalletBalanceAlertService,
