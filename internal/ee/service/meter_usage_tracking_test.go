@@ -118,7 +118,7 @@ type recordingMeterUsageRepo struct {
 	inserted []*events.MeterUsage
 }
 
-func (r *recordingMeterUsageRepo) BulkInsertMeterUsage(_ context.Context, records []*events.MeterUsage) error {
+func (r *recordingMeterUsageRepo) BulkInsertMeterUsage(_ context.Context, records []*events.MeterUsage, _ int) error {
 	if r.err != nil {
 		return r.err
 	}

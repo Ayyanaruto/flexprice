@@ -430,7 +430,15 @@ func (l fixedLocker) AcquireLock(context.Context, string, time.Duration) (cache.
 	return l.lock, nil
 }
 
+func (l fixedLocker) AcquireLocks(context.Context, []string, time.Duration) ([]cache.Lock, error) {
+	return nil, errors.New("unused")
+}
+
 type erroringLocker struct{}
+
+func (erroringLocker) AcquireLocks(context.Context, []string, time.Duration) ([]cache.Lock, error) {
+	return nil, errors.New("unused")
+}
 
 func (erroringLocker) AcquireLock(context.Context, string, time.Duration) (cache.Lock, error) {
 	return nil, errors.New("redis down")
