@@ -3,10 +3,11 @@ package revenue
 import (
 	"context"
 	"fmt"
-	"github.com/flexprice/flexprice/internal/ee/service"
 	"sort"
 	"testing"
 	"time"
+
+	"github.com/flexprice/flexprice/internal/ee/service"
 
 	"github.com/flexprice/flexprice/internal/api/dto"
 	"github.com/flexprice/flexprice/internal/domain/coupon"

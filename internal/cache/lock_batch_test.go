@@ -349,7 +349,6 @@ func dropReplyProxy(t *testing.T, upstream string) (addr string, drops, evals *a
 					}
 					_, _ = up.Write(buf[:n])
 					if drop {
-						time.Sleep(100 * time.Millisecond)
 						return
 					}
 				}

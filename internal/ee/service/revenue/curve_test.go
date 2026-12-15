@@ -2,9 +2,10 @@ package revenue
 
 import (
 	"context"
-	"github.com/flexprice/flexprice/internal/ee/service"
 	"testing"
 	"time"
+
+	"github.com/flexprice/flexprice/internal/ee/service"
 
 	"github.com/flexprice/flexprice/internal/domain/events"
 	"github.com/flexprice/flexprice/internal/domain/meter"
