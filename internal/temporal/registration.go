@@ -696,7 +696,7 @@ func buildWorkerConfig(
 		activitiesList = append(activitiesList,
 			workflowDefinitionActs.MarkWorkflowRunStartedActivity,
 			workflowDefinitionActs.FinishWorkflowRunActivity,
-			workflowDefinitionActs.EnsureCustomerActivity,
+			workflowDefinitionActs.FindOrCreateCustomerActivity,
 		)
 
 	case types.TemporalTaskQueueCron:
